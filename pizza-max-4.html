@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Max – Manzil Pump, Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --red: #C8102E; --gold: #E8A925; --dark: #1A1A1A; --cream: #F9F5F0; --white: #FFFFFF; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 5%; background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: var(--white); }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-order { background: var(--red); color: var(--white); padding: 10px 24px; border-radius: 4px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .nav-order:hover { background: #a50d24; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; background: var(--dark); padding: 0 5%; }
+  .hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); font-family: 'Bebas Neue', sans-serif; font-size: clamp(160px, 28vw, 420px); color: rgba(200,16,46,0.06); white-space: nowrap; user-select: none; letter-spacing: -0.02em; line-height: 1; pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; padding-top: 80px; }
+  .hero-eyebrow { display: inline-block; background: var(--gold); color: var(--dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 24px; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 10vw, 130px); line-height: 0.92; letter-spacing: 0.01em; color: var(--white); margin-bottom: 28px; }
+  .hero-title .accent { color: var(--red); }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.65); line-height: 1.7; max-width: 460px; margin-bottom: 16px; }
+  .hero-address { display: flex; align-items: flex-start; gap: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 14px 18px; margin-bottom: 32px; max-width: 480px; }
+  .hero-address-icon { font-size: 1.2rem; margin-top: 2px; }
+  .hero-address-text { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .hero-address-text strong { color: var(--gold); display: block; margin-bottom: 2px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: var(--white); padding: 16px 36px; border-radius: 4px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; cursor: pointer; border: none; }
+  .btn-primary:hover { background: #a50d24; transform: translateY(-1px); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.25); color: var(--white); padding: 14px 36px; border-radius: 4px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* STRIP */
+  .strip { background: var(--gold); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .strip-inner { display: inline-flex; gap: 60px; animation: marquee 22s linear infinite; font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; color: var(--dark); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION */
+  section { padding: 100px 5%; }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 6vw, 72px); letter-spacing: 0.02em; line-height: 1; color: var(--white); margin-bottom: 48px; }
+  .section-title .red { color: var(--red); }
+
+  /* MENU */
+  .menu { background: #111; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; }
+  .menu-item { background: #1c1c1c; padding: 28px 24px; border: 1px solid rgba(255,255,255,0.05); transition: background 0.2s, border-color 0.2s; position: relative; }
+  .menu-item:hover { background: #222; border-color: rgba(200,16,46,0.4); }
+  .menu-item-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .menu-item-icon { font-size: 2rem; }
+  .menu-item-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+  .tag-hot { background: var(--red); color: white; }
+  .tag-new { background: #2563eb; color: white; }
+  .tag-veg { background: #16a34a; color: white; }
+  .tag-best { background: var(--gold); color: var(--dark); }
+  .menu-item-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--white); margin-bottom: 6px; }
+  .menu-item-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 16px; }
+  .menu-item-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .menu-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold); letter-spacing: 0.06em; }
+  .menu-item-size { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .add-btn { background: var(--red); color: white; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.15s; }
+  .add-btn:hover { background: #a50d24; transform: scale(1.1); }
+  .add-btn.added { background: #16a34a; }
+
+  /* ORDER MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 36px 32px; }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--white); margin-bottom: 6px; }
+  .modal-sub { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
+  .cart-items { margin-bottom: 24px; }
+  .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+  .cart-item-price { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+  .cart-qty { display: flex; align-items: center; gap: 10px; }
+  .qty-btn { background: rgba(255,255,255,0.1); border: none; color: white; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+  .qty-btn:hover { background: rgba(255,255,255,0.2); }
+  .qty-num { font-weight: 700; min-width: 20px; text-align: center; }
+  .cart-total { background: rgba(255,255,255,0.04); border-radius: 6px; padding: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .cart-total-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+  .cart-total-amount { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); }
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; display: block; }
+  .form-input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 12px 14px; color: white; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: rgba(255,255,255,0.25); }
+  .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+  .btn-whatsapp { background: #25D366; color: white; flex: 1; padding: 16px; border: none; border-radius: 4px; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; }
+  .btn-whatsapp:hover { background: #1da851; }
+  .btn-cancel { background: transparent; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.15); padding: 16px 24px; border-radius: 4px; font-size: 0.85rem; cursor: pointer; transition: border-color 0.2s; }
+  .btn-cancel:hover { border-color: rgba(255,255,255,0.4); color: white; }
+  .empty-cart { text-align: center; padding: 32px 0; color: rgba(255,255,255,0.35); font-size: 0.9rem; }
+  .cart-count { display: none; background: var(--gold); color: var(--dark); font-size: 0.7rem; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center; margin-left: 6px; }
+  .cart-count.show { display: inline-flex; }
+
+  /* WHY */
+  .why { background: var(--dark); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px; }
+  .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(200,16,46,0.15); line-height: 1; margin-bottom: -12px; }
+  .why-heading { font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 10px; }
+  .why-text { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact { background: #111; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-card { background: #1c1c1c; border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .contact-card-icon { font-size: 2rem; }
+  .contact-card-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .contact-card-value { font-size: 1.1rem; font-weight: 600; color: var(--white); }
+  .contact-card-value a { color: var(--white); text-decoration: none; }
+  .contact-card-value a:hover { color: var(--gold); }
+  .contact-card-action { margin-top: 8px; }
+  .btn-green { background: #25D366; color: white; padding: 12px 24px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
+  .btn-green:hover { background: #1da851; }
+
+  /* LOCATION */
+  .location { background: #0f0f0f; }
+  .location-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .location-detail { margin-bottom: 28px; }
+  .location-detail-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .location-detail-val { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+  .map-embed { width: 100%; aspect-ratio: 4/3; border: none; border-radius: 6px; }
+  .hours-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { font-size: 0.85rem; color: rgba(255,255,255,0.45); }
+  .hours-time { font-size: 0.85rem; color: var(--white); font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: #080808; padding: 40px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; color: var(--white); }
+  .footer-logo span { color: var(--red); }
+  .footer-info { text-align: center; }
+  .footer-phone { color: #25D366; font-weight: 700; text-decoration: none; font-size: 1rem; }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); margin-top: 4px; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; background: #25D366; color: white; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.45); transition: transform 0.2s; }
+  .wa-float:hover { transform: scale(1.1); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .location-layout, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .modal { padding: 24px 20px; }
+    .modal-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PIZZA<span>MAX</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <button class="nav-order" onclick="openModal()">
+    🛒 Order Now <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">PIZZA MAX</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">📍 Manzil Pump, Karachi</div>
+    <h1 class="hero-title">THE REAL<br><span class="accent">TASTE</span><br>OF MAX</h1>
+    <p class="hero-sub">Hot, fresh, and loaded — every pizza made fresh after your order.</p>
+    <div class="hero-address">
+      <div class="hero-address-icon">📌</div>
+      <div class="hero-address-text">
+        <strong>Our Address</strong>
+        QAZZAFI TO, MARIA CENTER, Main National Highway,<br>
+        Near Sindh Bank, Manzil Pump, Radio Pakistan Colony,<br>
+        Qaddafi Town, Bin Qasim Town, Karachi
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="openModal()">🛒 Order Now</button>
+      <a href="#location" class="btn-outline">📍 Location</a>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    🍕 HOT &amp; FRESH &nbsp;·&nbsp; LOADED TOPPINGS &nbsp;·&nbsp; CRISPY CRUST &nbsp;·&nbsp; KARACHI'S FAVORITE &nbsp;·&nbsp; WHATSAPP ORDER &nbsp;·&nbsp;
+    🍕 HOT &amp; FRESH &nbsp;·&nbsp; LOADED TOPPINGS &nbsp;·&nbsp; CRISPY CRUST &nbsp;·&nbsp; KARACHI'S FAVORITE &nbsp;·&nbsp; WHATSAPP ORDER &nbsp;·&nbsp;
+    🍕 HOT &amp; FRESH &nbsp;·&nbsp; LOADED TOPPINGS &nbsp;·&nbsp; CRISPY CRUST &nbsp;·&nbsp; KARACHI'S FAVORITE &nbsp;·&nbsp; WHATSAPP ORDER &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-label">Our Menu</div>
+  <div class="section-title">CHOOSE YOUR <span class="red">PIZZA</span></div>
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-tags"><span class="tag tag-best">Bestseller</span></div>
+      </div>
+      <div class="menu-item-name">Chicken Supreme</div>
+      <div class="menu-item-desc">Grilled chicken, bell peppers, onions, mushrooms, rich tomato base, mozzarella cheese.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 750</div>
+          <div class="menu-item-size">Medium (8") | Large PKR 1,100</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Chicken Supreme', 750)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🌶️</div>
+        <div class="menu-item-tags"><span class="tag tag-hot">Spicy</span></div>
+      </div>
+      <div class="menu-item-name">Spicy Tikka</div>
+      <div class="menu-item-desc">Tikka-marinated chicken, jalapeños, chilli oil, fresh coriander, mozzarella.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 800</div>
+          <div class="menu-item-size">Medium (8") | Large PKR 1,200</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Spicy Tikka', 800)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🧀</div>
+        <div class="menu-item-tags"></div>
+      </div>
+      <div class="menu-item-name">Cheese Overload</div>
+      <div class="menu-item-desc">Triple mozzarella, cheddar drizzle, creamy white sauce base — a cheese lover's dream.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 700</div>
+          <div class="menu-item-size">Medium (8") | Large PKR 1,050</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Cheese Overload', 700)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🥩</div>
+        <div class="menu-item-tags"><span class="tag tag-new">New</span></div>
+      </div>
+      <div class="menu-item-name">BBQ Beef Max</div>
+      <div class="menu-item-desc">Smoky BBQ beef, caramelised onions, capsicum, fresh herbs, tangy BBQ sauce.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 850</div>
+          <div class="menu-item-size">Medium (8") | Large PKR 1,300</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'BBQ Beef Max', 850)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🌿</div>
+        <div class="menu-item-tags"><span class="tag tag-veg">Veg</span></div>
+      </div>
+      <div class="menu-item-name">Garden Veggie</div>
+      <div class="menu-item-desc">Capsicum, olives, corn, tomatoes, onion, mushrooms — fresh and light.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 620</div>
+          <div class="menu-item-size">Medium (8") | Large PKR 950</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Garden Veggie', 620)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🍗</div>
+        <div class="menu-item-tags"><span class="tag tag-best">Popular</span></div>
+      </div>
+      <div class="menu-item-name">Crispy Wings (6pc)</div>
+      <div class="menu-item-desc">Golden fried wings, served with garlic dip or chilli sauce.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 480</div>
+          <div class="menu-item-size">6 pieces | 12pc PKR 900</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Crispy Wings (6pc)', 480)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🥤</div>
+        <div class="menu-item-tags"></div>
+      </div>
+      <div class="menu-item-name">Cold Drink</div>
+      <div class="menu-item-desc">Pepsi, 7Up, Mirinda — ice cold drinks, the perfect combo with your pizza.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 80</div>
+          <div class="menu-item-size">330ml can</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Cold Drink', 80)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <div class="menu-item-icon">🍟</div>
+        <div class="menu-item-tags"></div>
+      </div>
+      <div class="menu-item-name">Loaded Fries</div>
+      <div class="menu-item-desc">Crispy fries, cheese sauce, jalapeños — best side dish.</div>
+      <div class="menu-item-bottom">
+        <div>
+          <div class="menu-item-price">PKR 280</div>
+          <div class="menu-item-size">Regular portion</div>
+        </div>
+        <button class="add-btn" onclick="addToCart(this, 'Loaded Fries', 280)">+</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 40px;">
+    <button class="btn-primary" onclick="openModal()" style="font-size:1rem; padding: 18px 48px;">
+      🛒 View Cart &amp; Order Now
+    </button>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="section-label">Why Pizza Max?</div>
+  <div class="section-title">WE KEEP IT <span class="red">REAL</span></div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <div class="why-heading">Always Fresh</div>
+      <div class="why-text">No frozen bases. Every pizza is made fresh after your order.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <div class="why-heading">Loaded Toppings</div>
+      <div class="why-text">We load every pizza generously — quality and quantity in every slice.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <div class="why-heading">Easy to Find</div>
+      <div class="why-text">Right on Main National Highway at Manzil Pump — easy to find, easy to stop.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <div class="why-heading">Value For Money</div>
+      <div class="why-text">Best quality at Karachi prices — great food doesn't have to cost a fortune.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">CONTACT <span class="red">US</span></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-card-icon">📱</div>
+      <div class="contact-card-label">WhatsApp Order</div>
+      <div class="contact-card-value"><a href="tel:03232879240">0323-2879240</a></div>
+      <div style="font-size:0.82rem; color:rgba(255,255,255,0.4); line-height:1.6;">Send your name, address and order on WhatsApp — we will confirm shortly.</div>
+      <div class="contact-card-action">
+        <a href="https://wa.me/923232879240?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Pizza%20Max%20%F0%9F%8D%95" target="_blank" class="btn-green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-label">Call Us</div>
+      <div class="contact-card-value"><a href="tel:03232879240">0323-2879240</a></div>
+      <div style="font-size:0.82rem; color:rgba(255,255,255,0.4); line-height:1.6;">Call us directly — we will take your order and give you an ETA.</div>
+      <div class="contact-card-action">
+        <a href="tel:03232879240" class="btn-primary" style="text-decoration:none; display:inline-block;">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="section-label">Our Location</div>
+  <div class="section-title">FIND <span class="red">US</span></div>
+  <div class="location-layout">
+    <div>
+      <div class="location-detail">
+        <div class="location-detail-label">Full Address</div>
+        <div class="location-detail-val">
+          QAZZAFI TO, MARIA CENTER<br>
+          Main National Highway, near Sindh Bank<br>
+          Manzil Pump, Radio Pakistan Colony<br>
+          Qaddafi Town, Bin Qasim Town<br>
+          <strong style="color:var(--gold);">Karachi</strong>
+        </div>
+      </div>
+      <div class="location-detail">
+        <div class="location-detail-label">Opening Hours</div>
+        <div class="hours-row"><span class="hours-day">Monday – Thursday</span><span class="hours-time">12pm – 12am</span></div>
+        <div class="hours-row"><span class="hours-day">Friday – Saturday</span><span class="hours-time">12pm – 1am</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">12pm – 12am</span></div>
+      </div>
+      <div class="location-detail">
+        <div class="location-detail-label">Directions</div>
+        <a href="https://maps.app.goo.gl/zNYf6VnmsWVrrEHJ8" target="_blank" class="btn-primary" style="text-decoration:none; display:inline-block;">📍 Open on Google Maps</a>
+      </div>
+    </div>
+    <div>
+      <iframe class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.5!2d67.13!3d24.83!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb331830f663c09%3A0x5339a7879356d2d3!2sManzil%20Pump%2C%20National%20Highway%2C%20Karachi!5e0!3m2!1sen!2spk!4v1700000000000"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PIZZA<span>MAX</span></div>
+  <div class="footer-info">
+    <a href="tel:03232879240" class="footer-phone">📱 0323-2879240</a>
+    <div class="footer-copy">© 2026 Pizza Max, Manzil Pump, Karachi</div>
+  </div>
+  <a href="https://wa.me/923232879240" target="_blank" style="color:#25D366; font-weight:700; text-decoration:none; font-size:0.9rem;">WhatsApp Order ➜</a>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/923232879240?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Pizza%20Max%20%F0%9F%8D%95" target="_blank" class="wa-float">
+  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-title">🛒 Your Order</div>
+    <div class="modal-sub">Select items, fill in your details — order will be sent via WhatsApp</div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart" id="emptyCart">No items yet — press + on any menu item</div>
+    </div>
+
+    <div class="cart-total" id="cartTotal" style="display:none;">
+      <div>
+        <div class="cart-total-label">Total Amount</div>
+        <div style="font-size:0.75rem; color:rgba(255,255,255,0.3);">Delivery charges apply separately</div>
+      </div>
+      <div class="cart-total-amount" id="totalAmount">PKR 0</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Name *</label>
+      <input type="text" class="form-input" id="custName" placeholder="e.g. Ahmed Ali">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number *</label>
+      <input type="tel" class="form-input" id="custPhone" placeholder="03XX-XXXXXXX">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Delivery Address *</label>
+      <textarea class="form-input" id="custAddress" rows="3" placeholder="Enter your full delivery address..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Special Request? (Optional)</label>
+      <input type="text" class="form-input" id="custNote" placeholder="e.g. Extra spicy, less salt, etc.">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Send Order on WhatsApp
+      </button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cart = {};
+
+  function addToCart(btn, name, price) {
+    if (cart[name]) {
+      cart[name].qty += 1;
+    } else {
+      cart[name] = { price, qty: 1 };
+    }
+    btn.textContent = '✓';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = '+'; btn.classList.remove('added'); }, 1000);
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const total = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+    const el = document.getElementById('cartCount');
+    el.textContent = total;
+    el.classList.toggle('show', total > 0);
+  }
+
+  function openModal() {
+    renderCart();
+    document.getElementById('orderModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('orderModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    const empty = document.getElementById('emptyCart');
+    const totalEl = document.getElementById('cartTotal');
+    const amountEl = document.getElementById('totalAmount');
+    const items = Object.entries(cart);
+
+    if (items.length === 0) {
+      empty.style.display = 'block';
+      totalEl.style.display = 'none';
+      container.innerHTML = '<div class="empty-cart" id="emptyCart">No items yet — press + on any menu item</div>';
+      return;
+    }
+
+    let html = '';
+    let total = 0;
+    items.forEach(([name, { price, qty }]) => {
+      total += price * qty;
+      html += `
+        <div class="cart-item">
+          <div class="cart-item-name">${name}</div>
+          <div class="cart-qty">
+            <button class="qty-btn" onclick="changeQty('${name}', -1)">−</button>
+            <span class="qty-num">${qty}</span>
+            <button class="qty-btn" onclick="changeQty('${name}', 1)">+</button>
+          </div>
+          <div class="cart-item-price">PKR ${(price * qty).toLocaleString()}</div>
+        </div>`;
+    });
+    container.innerHTML = html;
+    totalEl.style.display = 'flex';
+    amountEl.textContent = 'PKR ' + total.toLocaleString();
+  }
+
+  function changeQty(name, delta) {
+    if (!cart[name]) return;
+    cart[name].qty += delta;
+    if (cart[name].qty <= 0) delete cart[name];
+    updateCartCount();
+    renderCart();
+  }
+
+  function sendWhatsApp() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+
+    if (!name || !phone || !address) {
+      alert('Please fill in your name, phone number, and address!');
+      return;
+    }
+    if (Object.keys(cart).length === 0) {
+      alert('Please select at least one item first!');
+      return;
+    }
+
+    let itemLines = '';
+    let total = 0;
+    Object.entries(cart).forEach(([name, { price, qty }]) => {
+      itemLines += `  • ${name} x${qty} = PKR ${(price * qty).toLocaleString()}\n`;
+      total += price * qty;
+    });
+
+    const msg = `🍕 *PIZZA MAX ORDER*\n\n` +
+      `👤 *Name:* ${name}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `📍 *Address:* ${address}\n\n` +
+      `🛒 *Order Details:*\n${itemLines}\n` +
+      `💰 *Total: PKR ${total.toLocaleString()}*\n` +
+      (note ? `📝 *Note:* ${note}\n` : '') +
+      `\nPlease confirm our order. Thank you! 🙏`;
+
+    const url = 'https://wa.me/923232879240?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  }
+
+  document.getElementById('orderModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
